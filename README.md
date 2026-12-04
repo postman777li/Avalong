@@ -1,5 +1,7 @@
 # 亚瑟传奇 · Avalong
 
+直接游玩：https://avalong.onrender.com 。创建房间并分享邀请链接，4–10名朋友加入、准备后由房主开始。
+
 4–10人朋友私人房间，React/TypeScript + Node/Socket.IO；生产使用独立Postgres，服务器按玩家生成私有视图。
 
 ## 本地
