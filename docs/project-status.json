@@ -1,11 +1,11 @@
 {
   "renderPlan": "Free",
   "renderService": "srv-dc96kvlg1s2s73ahch3g",
-  "deployedCommit": "e52eadd4f27bcabd83841120de81e49b62ee626b",
+  "deployedCommit": "e1e34363c81fe0d349a0deb784570828377bcb83",
   "date": "2026-12-04",
   "simulatedGames": 420,
-  "stage": "圆桌座位、玩家组件标记与全阶段图形操作已上线并完成浏览器验收",
-  "tests": 34,
+  "stage": "圆桌单屏操作、强回合提示与固定正邪人数自选角色已上线",
+  "tests": 37,
   "cloudRestart": "verified",
   "url": "https://avalong.onrender.com",
   "database": "independent Neon Free project bitter-waterfall-21661770",
@@ -15,7 +15,7 @@
   "tutorialRoles": 18,
   "tutorialPublicRequests": 230,
   "tutorialStorage": "isolated temporary memory; expires after 1h; restarts reset lessons",
-  "deployment": "dep-dc9a16m7bikc73a71250",
+  "deployment": "dep-dc9ahmmtlv9c73ekd9q0",
   "multiplayerPublicSmoke": {
     "calls": 450,
     "players": 6,
@@ -33,5 +33,29 @@
     "horizontalOverflow": false,
     "tests": 34,
     "centerSeatOverlaps": 0
+  },
+  "singleScreen": {
+    "desktop": [
+      1280,
+      720
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "players": [
+      4,
+      6,
+      10
+    ],
+    "pageScroll": false,
+    "coveredCards": 0
+  },
+  "roleSelection": {
+    "mode": "default or host custom",
+    "factionCounts": "fixed by official player count",
+    "requiredMorgan": 1,
+    "copyLimits": "validated on configure and start",
+    "publicSmokeRequests": 31
   }
 }
