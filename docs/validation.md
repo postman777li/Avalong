@@ -59,3 +59,4 @@ Render Docker Free与独立Neon Free plan均在控制台实查。没有购买付
 
 圆桌版本已发布：生产资源 index-DP14K91u.js / index-02PJUOUe.css 与最终本地构建一致，/ready 返回 ready/postgres，Render 继续使用原 Free 服务。
 线上浏览器已实际打开六人教程圆桌，确认领袖图标加载、六座位渲染、页面无损坏图片，并保存线上截图。
+最后收紧桌面中心内容，桌心与六人座位矩形重叠数为0。最终资源 index-D4AoLDo7.js / index-rzp-2Gu5.css 已通过公网核对，/ready 为 ready/postgres；部署 e52eadd4f27bcabd83841120de81e49b62ee626b。
