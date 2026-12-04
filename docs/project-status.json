@@ -20,7 +20,8 @@
     "calls": 450,
     "players": 6,
     "steps": 15,
-    "websocketChanges": 63
+    "websocketChanges": 67,
+    "checkedOn": "2026-12-04"
   },
   "roundTable": {
     "seats": [
@@ -57,5 +58,17 @@
     "requiredMorgan": 1,
     "copyLimits": "validated on configure and start",
     "publicSmokeRequests": 31
+  },
+  "additionalBrowserChecks": [
+    "mobile Duke accusation, ability, win and replay",
+    "replay clears all public seat identities",
+    "Blind Hunter two valid role guesses",
+    "hunt target reset patch checked on isolated port 3001"
+  ],
+  "pendingPatch": {
+    "commit": "3c0d0aaaae8b112f4d63ceef9ebc42f7b657f6bb",
+    "deployed": false,
+    "change": "clear previous blind-hunt target and prevent confirming used target",
+    "reason": "user is playing existing deployment; no restart or redeploy"
   }
 }
