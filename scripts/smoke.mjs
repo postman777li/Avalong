@@ -15,7 +15,7 @@ try{
  const leader=sessions.find(s=>s.view.me===g.leader);
  if(g.phase==='ended')break;
  if(g.phase==='reveal'){for(const s of sessions)if(!g.confirmed.includes(s.view.me))await action(s.view.me,'confirm');}
- else if(g.phase==='team'){const team=host.view.players.slice(0,g.teamSizes[g.round-1]).map(x=>x.id);await action(g.leader,'team',{team,magic:team[0]});}
+ else if(g.phase==='team'){const team=host.view.players.slice(0,g.teamSizes[g.round-1]).map(x=>x.id);await action(g.leader,'team',{team,magic:team.find(id=>sessions.find(s=>s.view.me===id).view.game.role!=='youth')||team[0]});}
  else if(g.phase==='quest'){for(const id of g.team){await refresh();const s=sessions.find(s=>s.view.me===id);if(!s.view.game.submitted.includes(id)){const legal=s.view.game.legalCards;await action(id,'quest',{success:legal.includes(true)?true:false});}}}
  else if(g.phase==='transition'){const next=g.nextLeaders[0];await action(g.leader,'transition',{leader:next,holder:g.amuletRecipients.find(id=>id!==next)});}
  else if(g.phase==='amulet')await action(g.pending.viewer,'inspect',{target:g.inspectable[0]});
@@ -27,5 +27,6 @@ try{
  await refresh();await rpc('leave',sessions[2],{}, {version:-1});await rpc('sync',host);assert.equal(host.view.game,null);assert.equal(host.view.players.length,5);const re=await rpc('create',null,{name:'Fresh-room'});await rpc('leave',{code:re.view.code,token:re.token,view:re.view});
  console.log(JSON.stringify({ok:true,base,players:6,calls,steps,websocketChanges:changes,checks:['create/join','WSS or WS','hidden views','role constraints','full game','amulet','hunt','duplicate','unauthorized','stale','restart-round','leave stale version','new room']}));
 }finally{socket?.disconnect();for(const s of sessions)try{await rpc('leave',s);}catch{}}
+
 
 
