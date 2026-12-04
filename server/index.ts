@@ -1,3 +1,4 @@
+import {tutorialRpc} from './tutorial.ts';
 import express from 'express';import {createServer} from 'node:http';import {Server} from 'socket.io';import {randomBytes,createHash} from 'node:crypto';import {resolve} from 'node:path';import {existsSync} from 'node:fs';
 import {openStore} from './store.ts';import {assert,newGame,move,gameView,type Game,type Role,preset,names} from '../engine/game.ts';
 interface Player{id:string;name:string;hash:string;ready:boolean;}
@@ -16,6 +17,7 @@ function changed(r:Room){io.to(r.code).emit('changed');}
 async function commit(r:Room){r.lastSeen=Date.now();r.offlineAt=r.players.some(x=>online(r,x.id))?null:Date.now();await store.save(r);rooms.set(r.code,r);changed(r);}
 io.on('connection',socket=>{void serial(async()=>{const {code,token}=socket.handshake.auth;const r=await getRoom(code);const p=authenticate(r,token);presence.set(key(code,p.id),Date.now());socket.data.player=p.id;socket.data.code=code;await socket.join(code);changed(r);}).catch(()=>socket.disconnect(true));socket.on('disconnect',()=>{const {code,player}=socket.data;if(!code||!player)return;const still=[...io.sockets.sockets.values()].some(s=>s.data.code===code&&s.data.player===player);if(!still){presence.delete(key(code,player));const r=rooms.get(code);if(r)changed(r);}});});
 const rates=new Map<string,{count:number;at:number}>();app.use('/api', (req,res,next)=>{res.setHeader('Cache-Control','no-store');const ip=req.ip||'local';const v=rates.get(ip);if(!v||Date.now()-v.at>60000)rates.set(ip,{count:1,at:Date.now()});else if(++v.count>700){res.status(429).json({error:'请求过于频繁，请稍后重试'});return;}next();});
+app.post('/api/tutorial',(req,res)=>{try{res.json(tutorialRpc(req.body||{}));}catch(e){res.status(400).json({error:(e as Error).message});}});
 app.post('/api/rpc',(req,res)=>{void serial(async()=>{const {op,code,token,version,id,data={}}=req.body||{};
  if(op==='create'){assert(rooms.size<1000,'房间已满，请稍后');let c='';do{c=Array.from(randomBytes(6),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');}while(rooms.has(c));const t=secret(),p:Player={id:uid(),name:nickname(data.name),hash:hash(t),ready:false};const r:Room={code:c,host:p.id,players:[p],version:1,mode:'base',alternative:false,notice:'等待朋友加入。',lastSeen:Date.now(),offlineAt:null,seen:{}};presence.set(key(c,p.id),Date.now());await commit(r);return {token:t,view:view(r,p)};}
  const original=await getRoom(code);let r=structuredClone(original);
