@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env*
+!.env.example
+data/
+assets/original/
+references/
+素材目录.html
+*.log
+work/
+assets/web/
