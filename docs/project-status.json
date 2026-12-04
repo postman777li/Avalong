@@ -1,7 +1,7 @@
 {
   "renderPlan": "Free",
   "renderService": "srv-dc96kvlg1s2s73ahch3g",
-  "deployedCommit": "c181dc7da73007dfc05faaa176ee31b87845d376",
+  "deployedCommit": "e52eadd4f27bcabd83841120de81e49b62ee626b",
   "date": "2026-12-04",
   "simulatedGames": 420,
   "stage": "圆桌座位、玩家组件标记与全阶段图形操作已上线并完成浏览器验收",
@@ -15,7 +15,7 @@
   "tutorialRoles": 18,
   "tutorialPublicRequests": 230,
   "tutorialStorage": "isolated temporary memory; expires after 1h; restarts reset lessons",
-  "deployment": "dep-dc99t1h7lnhs73dc9fpg",
+  "deployment": "dep-dc9a16m7bikc73a71250",
   "multiplayerPublicSmoke": {
     "calls": 450,
     "players": 6,
@@ -31,6 +31,7 @@
     "mobileWidth": 390,
     "cardOverlaps": 0,
     "horizontalOverflow": false,
-    "tests": 34
+    "tests": 34,
+    "centerSeatOverlaps": 0
   }
 }
