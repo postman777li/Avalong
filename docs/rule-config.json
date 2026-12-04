@@ -1,0 +1,76 @@
+{
+  "version": "quest-zh-base-2026-12-04",
+  "status": "base-and-recommended-cross-checked; directors-cut-provisional",
+  "sources": {
+    "zhFaq": "https://2plus.com.tw/product/q085-quest-avalon/",
+    "officialDePdf": "https://elznir-games.de/wp-content/uploads/Quest_rulebook_GER_web.pdf",
+    "zhTranscriptionSecondary": "https://cunlema.cn/rules/317287_316287_quest.html"
+  },
+  "base": {
+    "roles": {
+      "4": {"loyal-servant":2,"morgan":1,"scion":1},
+      "5": {"loyal-servant":3,"morgan":1,"scion":1},
+      "6": {"loyal-servant":3,"minion":1,"morgan":1,"changeling":1},
+      "7": {"loyal-servant":3,"duke":1,"minion":1,"morgan":1,"changeling":1},
+      "8": {"loyal-servant":4,"duke":1,"minion":1,"morgan":1,"changeling":1},
+      "9": {"loyal-servant":4,"duke":1,"archduke":1,"minion":1,"morgan":1,"changeling":1},
+      "10": {"loyal-servant":4,"duke":1,"archduke":1,"minion":2,"morgan":1,"changeling":1}
+    },
+    "teamSizes": {"4":[2,3,3,2],"5":[2,3,2,4,3],"6":[2,3,4,3,4],"7":[2,3,3,4,4],"8":[3,4,4,5,5],"9":[3,4,4,5,5],"10":[3,4,4,5,5]},
+    "fourPlayerAlternative": [2,3,2,3],
+    "amuletsAfterQuest": {"4":[],"5":[],"6":[2],"7":[2,3],"8":[2,3,4],"9":[2,3,4],"10":[2,3,4]},
+    "failThresholds": {"4":[1,1,1,1],"5":[1,1,1,1,1],"6":[1,1,1,1,1],"7":[1,1,1,2,1],"8":[1,1,1,2,1],"9":[1,1,1,2,1],"10":[1,1,1,2,1]},
+    "questSuccessesToWin": 3,
+    "questFailuresForFinal": {"4":2,"5":3,"6":3,"7":3,"8":3,"9":3,"10":3},
+    "discussionSeconds":300,
+    "blindHunterKnownToOtherEvil":true,
+    "huntAfterThreeSuccessesIfBlindHunter":true,
+    "allLeadersEvilOverrideAppliesTo":"last-chance-only"
+  },
+  "recommended": {
+    "inheritsTrack":"base",
+    "roles":{
+      "4":{"loyal-servant":2,"morgan":1,"blind-hunter":1},
+      "5":{"loyal-servant":3,"morgan":1,"blind-hunter":1},
+      "6":{"cleric":1,"duke":1,"youth":1,"minion":1,"morgan":1,"blind-hunter":1},
+      "7":{"cleric":1,"duke":1,"youth":1,"troublemaker":1,"minion":1,"morgan":1,"blind-hunter":1},
+      "8":{"loyal-servant":1,"cleric":1,"duke":1,"youth":1,"troublemaker":1,"minion":1,"morgan":1,"blind-hunter":1},
+      "9":{"loyal-servant":1,"cleric":1,"duke":1,"youth":1,"troublemaker":1,"archduke":1,"minion":1,"morgan":1,"blind-hunter":1},
+      "10":{"loyal-servant":1,"cleric":1,"duke":1,"youth":1,"troublemaker":1,"archduke":1,"minion":2,"morgan":1,"blind-hunter":1}
+    }
+  },
+  "amuletPolicy": {
+    "source":"zhFaq overrides conflicting German p7",
+    "nextLeaderExcludedIf":["veteran","ever-held-amulet"],
+    "recipientExcludedIf":["veteran","ever-held-amulet","chosen-next-leader"],
+    "targetExcludedIf":["ever-held-amulet","ever-inspected-by-amulet"],
+    "fadedAmuletMayReceiveAmulet":true,
+    "fadedAmuletMayLead":true
+  },
+  "roleSides":{
+    "loyal-servant":"good","minion":"evil","morgan":"evil","scion":"evil","changeling":"evil","duke":"good","archduke":"good","blind-hunter":"evil","cleric":"good","troublemaker":"good","youth":"good","apprentice":"good","brute":"evil","lunatic":"evil","mutineer":"evil","arthur":"good","trickster":"evil","revealer":"evil"
+  },
+  "roleCopyLimits":{"loyal-servant":4,"minion":3,"morgan":1,"scion":1,"changeling":1,"duke":2,"archduke":2,"blind-hunter":1,"cleric":2,"troublemaker":1,"youth":1,"apprentice":2,"brute":1,"lunatic":1,"mutineer":1,"arthur":1,"trickster":1,"revealer":1},
+  "directorsCutProvisional": {
+    "status":"not-frozen-official-original-missing",
+    "officiallyConfirmed":"Three successful quests immediately end with Good win, no Hunt (2Plus FAQ)",
+    "secondaryDataOnly":true,
+    "teamSizes":{"4":[3,2,3,2],"5":[3,2,3,4,3],"6":[3,2,3,4,3],"7":[3,2,3,4,3],"8":[4,3,4,5,4],"9":[4,3,4,5,4],"10":[4,3,4,5,4]},
+    "fourPlayerAlternative":[3,2,2,3],
+    "amuletsAfterQuest":{"4":[],"5":[],"6":[4],"7":[3,4],"8":[2,3,4],"9":[2,3,4],"10":[2,3,4]},
+    "goodRolePools":{
+      "4":{"loyal-servant":1,"cleric":1,"youth":1},
+      "5":{"loyal-servant":1,"cleric":1,"youth":1},
+      "6":{"cleric":1,"duke":1,"youth-or-troublemaker":1},
+      "7":{"cleric":1,"duke":1,"youth-or-troublemaker":1},
+      "8":{"loyal-servant":1,"cleric":1,"duke":1,"youth-or-troublemaker":1},
+      "9":{"loyal-servant":1,"cleric":1,"archduke":1,"youth-or-troublemaker":1},
+      "10":{"loyal-servant":1,"cleric":1,"duke":1,"archduke":1,"youth-or-troublemaker":1}
+    },
+    "setAsideOneGoodForCounts":[4,5],
+    "evilRoles":{"4":{"morgan":1,"blind-hunter":1},"5":{"minion":1,"morgan":1,"blind-hunter":1},"6":{"minion":1,"morgan":1,"blind-hunter":1},"7":{"minion":2,"morgan":1,"blind-hunter":1},"8":{"minion":2,"morgan":1,"blind-hunter":1},"9":{"minion":3,"morgan":1,"blind-hunter":1},"10":{"minion":3,"morgan":1,"blind-hunter":1}},
+    "blindHunterKnownToOtherEvilForCounts":[4,5],
+    "twoFailsRequiredFor":"quest4 at 7+; additionally quest3 at 8+",
+    "allLeadersEvilOverrideAppliesTo":"last-chance-and-hunt according to secondary consolidated v2; needs primary verification"
+  }
+}
