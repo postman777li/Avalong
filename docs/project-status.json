@@ -1,15 +1,25 @@
 {
   "renderPlan": "Free",
   "renderService": "srv-dc96kvlg1s2s73ahch3g",
-  "deployedCommit": "8b33538512c8e637aa24ecbebad8aa572559d980",
+  "deployedCommit": "275a60ca5d37bd39fb37fdf355f035dfce22d204",
   "date": "2026-12-04",
   "simulatedGames": 420,
-  "stage": "已部署并通过公网联机与云端恢复验收",
-  "tests": 32,
+  "stage": "图文规则、18角色单人教程、操作高亮已上线并通过公网验收",
+  "tests": 34,
   "cloudRestart": "verified",
   "url": "https://avalong.onrender.com",
   "database": "independent Neon Free project bitter-waterfall-21661770",
   "scope": "Quest本体18角色，4–10人基础/建议/自选；不混入未冻结的导演剪辑和9角色扩充",
   "realRemoteDevices": "not tested",
-  "repository": "https://github.com/postman777li/Avalong"
+  "repository": "https://github.com/postman777li/Avalong",
+  "tutorialRoles": 18,
+  "tutorialPublicRequests": 230,
+  "tutorialStorage": "isolated temporary memory; expires after 1h; restarts reset lessons",
+  "deployment": "dep-dc98v7m7bikc73a3q29g",
+  "multiplayerPublicSmoke": {
+    "calls": 450,
+    "players": 6,
+    "steps": 15,
+    "websocketChanges": 63
+  }
 }
