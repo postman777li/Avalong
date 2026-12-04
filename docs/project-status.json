@@ -1,10 +1,10 @@
 {
   "renderPlan": "Free",
   "renderService": "srv-dc96kvlg1s2s73ahch3g",
-  "deployedCommit": "275a60ca5d37bd39fb37fdf355f035dfce22d204",
+  "deployedCommit": "c181dc7da73007dfc05faaa176ee31b87845d376",
   "date": "2026-12-04",
   "simulatedGames": 420,
-  "stage": "图文规则、18角色单人教程、操作高亮已上线并通过公网验收",
+  "stage": "圆桌座位、玩家组件标记与全阶段图形操作已上线并完成浏览器验收",
   "tests": 34,
   "cloudRestart": "verified",
   "url": "https://avalong.onrender.com",
@@ -15,11 +15,22 @@
   "tutorialRoles": 18,
   "tutorialPublicRequests": 230,
   "tutorialStorage": "isolated temporary memory; expires after 1h; restarts reset lessons",
-  "deployment": "dep-dc98v7m7bikc73a3q29g",
+  "deployment": "dep-dc99t1h7lnhs73dc9fpg",
   "multiplayerPublicSmoke": {
     "calls": 450,
     "players": 6,
     "steps": 15,
     "websocketChanges": 63
+  },
+  "roundTable": {
+    "seats": [
+      4,
+      6,
+      10
+    ],
+    "mobileWidth": 390,
+    "cardOverlaps": 0,
+    "horizontalOverflow": false,
+    "tests": 34
   }
 }
