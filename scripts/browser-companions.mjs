@@ -1,0 +1,7 @@
+// Test-only protocol seats; never included in the website or automatically created.
+import {randomUUID} from 'node:crypto';import readline from 'node:readline';
+const base=process.argv[2],code=process.argv[3];if(!base||!code)throw new Error('Usage: node scripts/browser-companions.mjs URL CODE');const seats=[];let stopped=false;
+async function rpc(op,s,data={}){const r=await fetch(base+'/api/rpc',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op,code,token:s?.token,version:s?.view?.version,id:randomUUID(),data}),signal:AbortSignal.timeout(20000)});const b=await r.json();if(!r.ok)throw new Error(b.error);if(s&&b.view)s.view=b.view;return b;}
+for(let i=0;i<3;i++){const b=await rpc('join',null,{name:'验收同伴'+(i+1)});seats.push({token:b.token,view:b.view});}
+console.log('COMPANIONS_READY');readline.createInterface({input:process.stdin}).once('line',()=>{stopped=true;});
+try{while(!stopped){for(const s of seats){try{await rpc('sync',s);const v=s.view,g=v.game;if(!g&&!v.players.find(p=>p.id===v.me).ready)await rpc('ready',s);else if(g?.phase==='reveal'&&!g.confirmed.includes(v.me))await rpc('game',s,{type:'confirm'});else if(['amulet-answer','setup-answer'].includes(g?.phase)&&g.pending.needsAnswer)await rpc('game',s,{type:'answer',side:g.legalAnswers[0]});else if(g?.phase==='quest'&&g.team.includes(v.me)&&g.myCard===undefined)await rpc('game',s,{type:'quest',success:g.legalCards[0]});}catch{}}await new Promise(r=>setTimeout(r,2000));}}finally{for(const s of seats)try{await rpc('leave',s);}catch{}}
