@@ -1,9 +1,15 @@
 {
-  "stage": "本体素材可用；规则基线待完成",
-  "assets": 31,
-  "roles": 18,
-  "optional_expansion": "9角色扩充未完成",
-  "next": "完整核对官方规则，确认基础/导演剪辑差异后实施规划",
-  "project": "E:/Avalon",
+  "renderPlan": "Free",
+  "renderService": "srv-dc96kvlg1s2s73ahch3g",
+  "deployedCommit": "8b33538512c8e637aa24ecbebad8aa572559d980",
+  "date": "2026-12-04",
+  "simulatedGames": 420,
+  "stage": "已部署并通过公网联机与云端恢复验收",
+  "tests": 32,
+  "cloudRestart": "verified",
+  "url": "https://avalong.onrender.com",
+  "database": "independent Neon Free project bitter-waterfall-21661770",
+  "scope": "Quest本体18角色，4–10人基础/建议/自选；不混入未冻结的导演剪辑和9角色扩充",
+  "realRemoteDevices": "not tested",
   "repository": "https://github.com/postman777li/Avalong"
 }
