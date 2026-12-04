@@ -19,7 +19,7 @@ try{
  else if(g.phase==='quest'){for(const id of g.team){await refresh();const s=sessions.find(s=>s.view.me===id);if(!s.view.game.submitted.includes(id)){const legal=s.view.game.legalCards;await action(id,'quest',{success:legal.includes(true)?true:false});}}}
  else if(g.phase==='transition'){const next=g.nextLeaders[0];await action(g.leader,'transition',{leader:next,holder:g.amuletRecipients.find(id=>id!==next)});}
  else if(g.phase==='amulet')await action(g.pending.viewer,'inspect',{target:g.inspectable[0]});
- else if(g.phase==='amulet-answer'||g.phase==='setup-answer'){const s=sessions.find(s=>s.view.game.pending?.needsAnswer);await action(s.view.me,'answer',{side:'good'});}
+ else if(g.phase==='amulet-answer'||g.phase==='setup-answer'){const s=sessions.find(s=>s.view.game.pending?.needsAnswer);await action(s.view.me,'answer',{side:s.view.game.legalAnswers[0]});}
  else if(g.phase==='hunt'){const hunter=sessions.find(s=>s.view.game.role==='blind-hunter');const targets=sessions.filter(s=>s.view.game.side==='good'&&!g.huntHits.some(h=>h.target===s.view.me));const t=targets.find(s=>s.view.game.role==='cleric')||targets[0];const role=t.view.game.role;await action(hunter.view.me,'hunt',{target:t.view.me,role:['duke','archduke','apprentice'].includes(role)?'loyal-servant':role});}
  else if(g.phase==='discussion')throw new Error('Smoke intentionally avoids five-minute final timer; covered by engine clock tests');else throw new Error('Unexpected phase '+g.phase);
  }
@@ -27,4 +27,5 @@ try{
  await refresh();await rpc('leave',sessions[2],{}, {version:-1});await rpc('sync',host);assert.equal(host.view.game,null);assert.equal(host.view.players.length,5);const re=await rpc('create',null,{name:'Fresh-room'});await rpc('leave',{code:re.view.code,token:re.token,view:re.view});
  console.log(JSON.stringify({ok:true,base,players:6,calls,steps,websocketChanges:changes,checks:['create/join','WSS or WS','hidden views','role constraints','full game','amulet','hunt','duplicate','unauthorized','stale','restart-round','leave stale version','new room']}));
 }finally{socket?.disconnect();for(const s of sessions)try{await rpc('leave',s);}catch{}}
+
 
