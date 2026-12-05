@@ -9,7 +9,7 @@ const stages:Record<string,{art:string[];title:string;hint:string}>={
  transition:{art:['veteran','leader','amulet'],title:'领袖交接 · 传奇延续',hint:'把领袖标记交给合资格的新玩家'},
  amulet:{art:['amulet','card-back'],title:'护身符 · 秘密查验',hint:'持有者选人查验，结果仅自己可见'},
  'amulet-answer':{art:['amulet','good','evil'],title:'忠诚应答 · 仅查验者可见',hint:'秘密提交允许显示的阵营'},
- discussion:{art:['quest-track-5','good','evil'],title:'最后的议事 · 五分钟',hint:'根据任务记录与线索，讨论隐藏的邪恶'},
+ discussion:{art:['quest-track-5','good','evil'],title:'最后的议事 · 自由结束',hint:'建议讨论五分钟，房主可随时结束讨论'},
  'hunt-choice':{art:['card-back','good','evil'],title:'最终决策 · 猎杀或指认',hint:'盲眼杀手决定是否公开并进行猎杀'},
  hunt:{art:['card-back','good'],title:'盲眼猎杀 · 报出身份',hint:'依次指认目标及其角色，其他玩家停止讨论'},
  accuse:{art:['card-back','evil'],title:'最后机会 · 秘密指认',hint:'锁定目标，所有玩家完成后同时公开'},
