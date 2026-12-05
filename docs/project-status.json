@@ -1,11 +1,11 @@
 {
   "renderPlan": "Free",
   "renderService": "srv-dc96kvlg1s2s73ahch3g",
-  "deployedCommit": "e1e34363c81fe0d349a0deb784570828377bcb83",
-  "date": "2026-12-04",
+  "deployedCommit": "24ed798babf9b6385fec546b3c43176ca619411a",
+  "date": "2026-12-05",
   "simulatedGames": 420,
-  "stage": "圆桌单屏操作、强回合提示与固定正邪人数自选角色已上线",
-  "tests": 37,
+  "stage": "任务姓名卡片、分层日志与房主随时结束讨论已上线",
+  "tests": 40,
   "cloudRestart": "verified",
   "url": "https://avalong.onrender.com",
   "database": "independent Neon Free project bitter-waterfall-21661770",
@@ -15,7 +15,7 @@
   "tutorialRoles": 18,
   "tutorialPublicRequests": 230,
   "tutorialStorage": "isolated temporary memory; expires after 1h; restarts reset lessons",
-  "deployment": "dep-dc9ahmmtlv9c73ekd9q0",
+  "deployment": "dep-dc9odb6k1f9s73fjcpi0",
   "multiplayerPublicSmoke": {
     "calls": 450,
     "players": 6,
@@ -65,10 +65,24 @@
     "Blind Hunter two valid role guesses",
     "hunt target reset patch checked on isolated port 3001"
   ],
-  "pendingPatch": {
-    "commit": "3c0d0aaaae8b112f4d63ceef9ebc42f7b657f6bb",
-    "deployed": false,
-    "change": "clear previous blind-hunt target and prevent confirming used target",
-    "reason": "user is playing existing deployment; no restart or redeploy"
+  "releasedPatches": [
+    {
+      "commit": "3c0d0aaaae8b112f4d63ceef9ebc42f7b657f6bb",
+      "deployed": true,
+      "change": "clear previous blind-hunt target and prevent confirming used target",
+      "reason": "user is playing existing deployment; no restart or redeploy",
+      "includedIn": "24ed798babf9b6385fec546b3c43176ca619411a"
+    }
+  ],
+  "discussion": {
+    "hostMayEndAnyTime": true,
+    "referenceSeconds": 300,
+    "webConvention": true
+  },
+  "taskRecords": {
+    "namedPlayers": true,
+    "layout": "latest-first mission cards",
+    "magicHighlighted": true,
+    "hiddenChoicesNotExposed": true
   }
 }
